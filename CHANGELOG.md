@@ -1,8 +1,11 @@
 # Changelog
 
-## 1.1.0
+## 1.1.1
 
 ### Added
+- Split the documentation into focused pages for installation, countries, country phone codes, currencies, languages, time zones, US states, UK counties, display tags, and the build/package pipeline.
+- Added complete browser data-tag and JavaScript implementation examples to each dataset documentation page.
+- Added package build and publishing documentation covering CJS, ESM, browser bundles, declarations, CSS, Sass, display subpaths, and npm release validation.
 - Added currency data to country and language option objects through `currency`, `currencyName`, `currencyCode`, and `currencySymbol` fields.
 - Added a new `currency` data type that provides one option for each unique ISO currency code.
 - Added currency display modes for symbols, ISO codes, names, representative flags, and combinations of those fields.
@@ -18,6 +21,10 @@
 - Added live JavaScript example cards for country, currency, language, phone-code, timezone, state, county, filtering, and display output in the demo.
 
 ### Changed
+- Reworked the build pipeline to clean `dist/` before each build and generate browser, CJS, ESM, CSS, declaration, display, and flag assets from `src/`.
+- Added explicit package entry points for CommonJS, ESM, browser, CSS, Sass, display helpers, and display minified helpers.
+- Added minified `display.js` and `display.cjs` outputs while keeping the display declarations in `dist/js/`.
+- Updated package exports and publish metadata so runtime consumers use generated `dist/` artifacts without requiring `src/` files.
 - Currency flag rendering now uses representative currency-level flags: EUR uses `eu`, USD uses `us`, and GBP uses `gb` with `uk` as an alias.
 - Currency and other nested display options preserve the requested field order rather than using a fixed field order.
 - README documentation now includes browser data-tag examples and JavaScript/CommonJS examples for every supported dataset and display mode.
@@ -27,6 +34,8 @@
 - Existing flat currency display options and `countryLanguages()` remain supported alongside the new nested display API.
 
 ### Validation
+- Verified CJS, ESM, display subpath, and display-minified subpath exports.
+- Verified npm publish contents and confirmed source JavaScript/JSON runtime files are not needed by published consumers.
 - Verified package tests with `npm test`.
 - Rebuilt browser JavaScript and CSS bundles with `npm run build`.
 - Verified nested display output and browser markup for countries, currencies, languages, phone codes, timezones, states, and counties.
