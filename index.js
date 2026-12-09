@@ -1,1 +1,1 @@
-module.exports = require('./dist/js/bs-country-data.js');
+module.exports = require('./dist/js/bs-country-data.cjs');

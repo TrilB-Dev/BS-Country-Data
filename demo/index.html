@@ -9,11 +9,11 @@
 
     <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.min.css" />
     <link rel="stylesheet" href="assets/bootstrap-select/css/bootstrap-select.min.css" />
-    <link rel="stylesheet" href="../../dist/css/bs-country-data.min.css" />
+    <link rel="stylesheet" href="../dist/css/bs-country-data.min.css" />
 
     <script src="assets/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="assets/bootstrap-select/js/bootstrap-select.min.js"></script>
-    <script src="../../dist/js/bs-country-data.min.js"></script>
+    <script src="../dist/js/bs-country-data.min.js"></script>
 
     <style>
       body {
@@ -84,13 +84,12 @@
 
         <div class="demo-card">
           <h2>Countries selected by value</h2>
-          <select
+          <select class="select-picker"
             data-live-search="true"
             data-bscd-type="country"
             data-bscd-selected="GB"
             data-bscd-group="true"
             data-bscd-flags="true"
-            class="selectpicker"
           >
             <option value="">Select a country</option>
           </select>
@@ -98,7 +97,7 @@
 
         <div class="demo-card">
           <h2>Countries with preset selection</h2>
-          <select
+          <select class="select-picker"
             multiple
             data-live-search="true"
             data-actions-box="true"
@@ -106,7 +105,7 @@
             data-bscd-type="country"
             data-bscd-flags="true"
             data-bscd-selected="US,GB,CA"
-            class="selectpicker"
+            class="select-picker"
           >
             <option value="">Select countries</option>
           </select>
@@ -114,14 +113,13 @@
 
         <div class="demo-card">
           <h2>Countries single-select preset</h2>
-          <select
+          <select class="select-picker"
             data-live-search="true"
             data-selected-text-format="count"
             data-bscd-type="country"
             data-bscd-flags="true"
             data-bscd-selected="DE"
             data-bscd-group="true"
-            class="selectpicker"
           >
             <option value="">Select a country</option>
           </select>
@@ -129,14 +127,14 @@
 
         <div class="demo-card">
           <h2>Countries multi-select</h2>
-          <select
+          <select class="select-picker"
             multiple
             data-live-search="true"
             data-actions-box="true"
             data-selected-text-format="count > 3"
             data-bscd-type="country"
             data-bscd-flags="true"
-            class="selectpicker"
+            class="select-picker"
           >
             <option value="">Select countries</option>
           </select>
@@ -144,12 +142,11 @@
 
         <div class="demo-card">
           <h2>Currencies symbols only</h2>
-          <select
+          <select class="select-picker"
             data-live-search="true"
             data-bscd-type="currency"
             data-bscd-currency-symbols="true"
             data-bscd-selected="GBP"
-            class="selectpicker"
           >
             <option value="">Select a currency</option>
           </select>
@@ -157,13 +154,12 @@
 
         <div class="demo-card">
           <h2>Currencies with flags and symbols</h2>
-          <select
+          <select class="select-picker"
             data-live-search="true"
             data-bscd-type="currency"
             data-bscd-currency-format="flag-symbol"
             data-bscd-selected="GBP"
             data-bscd-flags="true"
-            class="selectpicker"
           >
             <option value="">Select a currency</option>
           </select>
@@ -171,13 +167,12 @@
 
         <div class="demo-card">
           <h2>Currencies with flags, codes and symbols</h2>
-          <select
+          <select class="select-picker"
             data-live-search="true"
             data-bscd-type="currency"
             data-bscd-currency-format="flag-code-symbol"
             data-bscd-selected="GBP"
             data-bscd-flags="true"
-            class="selectpicker"
           >
             <option value="">Select a currency</option>
           </select>
@@ -185,12 +180,11 @@
 
         <div class="demo-card">
           <h2>Filtered European countries</h2>
-          <select
+          <select class="select-picker"
             data-live-search="true"
             data-bscd-type="country"
             data-bscd-include-region="Europe"
             data-bscd-exclude-countries="United Kingdom"
-            class="selectpicker"
           >
             <option value="">Select a country</option>
           </select>
@@ -198,12 +192,11 @@
 
         <div class="demo-card">
           <h2>Currencies with codes and symbols</h2>
-          <select
+          <select class="select-picker"
             data-live-search="true"
             data-bscd-type="currency"
             data-bscd-currency-code-symbol="true"
             data-bscd-selected="GBP"
-            class="selectpicker"
           >
             <option value="">Select a currency</option>
           </select>
@@ -211,7 +204,7 @@
 
         <div class="demo-card">
           <h2>Currency groups</h2>
-          <select
+          <select class="select-picker"
             multiple
             data-live-search="true"
             data-actions-box="true"
@@ -219,7 +212,6 @@
             data-bscd-currency-format="flag-code-symbol"
             data-bscd-include-currency-groups="Eurozone"
             data-bscd-include-currency=""
-            class="selectpicker"
           >
             <option value="">Select Eurozone currencies</option>
           </select>
@@ -227,7 +219,7 @@
 
         <div class="demo-card">
           <h2>Currencies multi-select</h2>
-          <select
+          <select class="select-picker"
             multiple
             data-live-search="true"
             data-actions-box="true"
@@ -235,7 +227,7 @@
             data-bscd-type="currency"
             data-bscd-selected="USD,GBP,CAD"
             data-bscd-flags="true"
-            class="selectpicker"
+            class="select-picker"
           >
             <option value="">Select currencies</option>
           </select>
@@ -243,7 +235,7 @@
 
         <div class="demo-card">
           <h2>Phone Codes with flags & grouping</h2>
-          <select
+          <select class="select-picker"
             data-live-search="true"
             data-actions-box="true"
             data-selected-text-format="count > 3"
@@ -256,7 +248,7 @@
 
         <div class="demo-card">
           <h2>Phone Codes multi-select with flags & grouping</h2>
-          <select
+          <select class="select-picker"
             multiple
             data-live-search="true"
             data-actions-box="true"
@@ -271,7 +263,7 @@
 
         <div class="demo-card">
           <h2>Languages</h2>
-          <select
+          <select class="select-picker"
             data-live-search="true"
             data-bscd-type="language"
             data-bscd-group="true"
@@ -283,7 +275,7 @@
 
         <div class="demo-card">
           <h2>Language multi-select</h2>
-          <select
+          <select class="select-picker"
             multiple
             data-live-search="true"
             data-actions-box="true"
@@ -297,7 +289,7 @@
 
         <div class="demo-card">
           <h2>Timezones</h2>
-          <select
+          <select class="select-picker"
             data-live-search="true"
             data-bscd-type="timezones"
           >
@@ -307,7 +299,7 @@
 
         <div class="demo-card">
           <h2>Timezones multi-select</h2>
-          <select
+          <select class="select-picker"
             multiple
             data-live-search="true"
             data-actions-box="true"
@@ -320,7 +312,7 @@
 
         <div class="demo-card">
           <h2>US States</h2>
-          <select
+          <select class="select-picker"
             data-live-search="true"
             data-bscd-type="us-states"
           >
@@ -330,7 +322,7 @@
 
         <div class="demo-card">
           <h2>US States multi-select</h2>
-          <select
+          <select class="select-picker"
             multiple
             data-live-search="true"
             data-actions-box="true"
@@ -342,7 +334,7 @@
 
         <div class="demo-card">
           <h2>UK Counties</h2>
-          <select
+          <select class="select-picker"
             data-live-search="true"
             data-bscd-type="uk-counties"
             data-bscd-group="false"
@@ -353,7 +345,7 @@
 
         <div class="demo-card">
           <h2>UK Counties multi-select</h2>
-          <select
+          <select class="select-picker"
             multiple
             data-live-search="true"
             data-actions-box="true"

@@ -10,7 +10,7 @@
   let dataApi = mainApi;
 
   if (!dataApi && typeof module === 'object' && module.exports) {
-    dataApi = require('./index.js');
+    dataApi = require('../../index.js');
   }
 
   const displayElement = (element) => {
