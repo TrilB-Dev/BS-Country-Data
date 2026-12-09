@@ -55,6 +55,34 @@
 
       <div class="demo-grid">
         <div class="demo-card">
+          <h2>JavaScript country formatting</h2>
+          <p id="js-country-name-first"></p>
+          <p id="js-country-flag-first"></p>
+          <button type="button" id="run-country-formatting" class="btn btn-outline-secondary btn-sm">Run example</button>
+        </div>
+
+        <div class="demo-card">
+          <h2>JavaScript dataset examples</h2>
+          <p id="js-dataset-results" class="small mb-0"></p>
+          <button type="button" id="run-dataset-examples" class="btn btn-outline-secondary btn-sm mt-2">Run examples</button>
+        </div>
+
+        <div class="demo-card">
+          <h2>JavaScript currency formatting</h2>
+          <p id="js-currency-results" class="small mb-0"></p>
+          <button type="button" id="run-currency-formatting" class="btn btn-outline-secondary btn-sm mt-2">Run example</button>
+        </div>
+
+        <div class="demo-card">
+          <h2>Display tags</h2>
+          <p data-bscd-display-country="flag,name">GB</p>
+          <p data-bscd-display-currency="flag,symbol">GBP</p>
+          <p data-bscd-display-currency="name,symbol">GBP</p>
+          <p data-bscd-display-currency="symbol">GBP</p>
+          <p data-bscd-display-language="flag,name">en_GB</p>
+        </div>
+
+        <div class="demo-card">
           <h2>Countries selected by value</h2>
           <select
             data-live-search="true"
@@ -111,6 +139,105 @@
             class="selectpicker"
           >
             <option value="">Select countries</option>
+          </select>
+        </div>
+
+        <div class="demo-card">
+          <h2>Currencies symbols only</h2>
+          <select
+            data-live-search="true"
+            data-bscd-type="currency"
+            data-bscd-currency-symbols="true"
+            data-bscd-selected="GBP"
+            class="selectpicker"
+          >
+            <option value="">Select a currency</option>
+          </select>
+        </div>
+
+        <div class="demo-card">
+          <h2>Currencies with flags and symbols</h2>
+          <select
+            data-live-search="true"
+            data-bscd-type="currency"
+            data-bscd-currency-format="flag-symbol"
+            data-bscd-selected="GBP"
+            data-bscd-flags="true"
+            class="selectpicker"
+          >
+            <option value="">Select a currency</option>
+          </select>
+        </div>
+
+        <div class="demo-card">
+          <h2>Currencies with flags, codes and symbols</h2>
+          <select
+            data-live-search="true"
+            data-bscd-type="currency"
+            data-bscd-currency-format="flag-code-symbol"
+            data-bscd-selected="GBP"
+            data-bscd-flags="true"
+            class="selectpicker"
+          >
+            <option value="">Select a currency</option>
+          </select>
+        </div>
+
+        <div class="demo-card">
+          <h2>Filtered European countries</h2>
+          <select
+            data-live-search="true"
+            data-bscd-type="country"
+            data-bscd-include-region="Europe"
+            data-bscd-exclude-countries="United Kingdom"
+            class="selectpicker"
+          >
+            <option value="">Select a country</option>
+          </select>
+        </div>
+
+        <div class="demo-card">
+          <h2>Currencies with codes and symbols</h2>
+          <select
+            data-live-search="true"
+            data-bscd-type="currency"
+            data-bscd-currency-code-symbol="true"
+            data-bscd-selected="GBP"
+            class="selectpicker"
+          >
+            <option value="">Select a currency</option>
+          </select>
+        </div>
+
+        <div class="demo-card">
+          <h2>Currency groups</h2>
+          <select
+            multiple
+            data-live-search="true"
+            data-actions-box="true"
+            data-bscd-type="currency"
+            data-bscd-currency-format="flag-code-symbol"
+            data-bscd-include-currency-groups="Eurozone"
+            data-bscd-include-currency=""
+            class="selectpicker"
+          >
+            <option value="">Select Eurozone currencies</option>
+          </select>
+        </div>
+
+        <div class="demo-card">
+          <h2>Currencies multi-select</h2>
+          <select
+            multiple
+            data-live-search="true"
+            data-actions-box="true"
+            data-selected-text-format="count > 3"
+            data-bscd-type="currency"
+            data-bscd-selected="USD,GBP,CAD"
+            data-bscd-flags="true"
+            class="selectpicker"
+          >
+            <option value="">Select currencies</option>
           </select>
         </div>
 
@@ -238,5 +365,113 @@
         </div>
       </div>
     </div>
+
+    <script>
+      document.getElementById('run-country-formatting').addEventListener('click', () => {
+        const nameFirst = window.BsCountryData.countries({
+          showCountry: {
+            Name: true,
+            Code: false,
+            Flag: true,
+          },
+        }).find((item) => item.value === 'GB');
+
+        const flagFirst = window.BsCountryData.countries({
+          showCountry: {
+            Flag: true,
+            Name: true,
+            Code: false,
+          },
+        }).find((item) => item.value === 'GB');
+
+        document.getElementById('js-country-name-first').innerHTML = nameFirst.label;
+        document.getElementById('js-country-flag-first').innerHTML = flagFirst.label;
+      });
+
+      document.getElementById('run-dataset-examples').addEventListener('click', () => {
+        const phone = window.BsCountryData.countries({
+          includeCallingCode: true,
+          showPhoneCode: {
+            Flag: true,
+            Code: true,
+            Name: true,
+          },
+        }).find((item) => item.value === '+44');
+
+        const language = window.BsCountryData.languages({
+          showLanguage: {
+            Flag: true,
+            Name: true,
+            Code: false,
+          },
+        }).find((item) => item.value === 'en_GB');
+
+        const timezone = window.BsCountryData.timezones({
+          showTimezone: {
+            Name: true,
+            Continent: true,
+            Offset: true,
+          },
+        }).find((item) => item.value === 'Europe/London');
+
+        const state = window.BsCountryData.usStates({
+          showState: {
+            Name: true,
+            Code: false,
+          },
+        }).find((item) => item.value === 'California');
+
+        const county = window.BsCountryData.ukCounties({
+          showCounty: {
+            Name: true,
+            Region: true,
+          },
+        }).find((item) => item.value === 'Greater London');
+
+        document.getElementById('js-dataset-results').innerHTML = [
+          `Phone: ${phone.label}`,
+          `Language: ${language.label}`,
+          `Timezone: ${timezone.label}`,
+          `State: ${state.label}`,
+          `County: ${county.label}`,
+        ].join('<br>');
+      });
+
+      document.getElementById('run-currency-formatting').addEventListener('click', () => {
+        const symbol = window.BsCountryData.currencies({
+          showCurrency: {
+            Symbol: true,
+          },
+        }).find((item) => item.value === 'GBP');
+
+        const codeAndSymbol = window.BsCountryData.currencies({
+          showCurrency: {
+            Code: true,
+            Symbol: true,
+          },
+        }).find((item) => item.value === 'GBP');
+
+        const flagCodeAndSymbol = window.BsCountryData.currencies({
+          showCurrency: {
+            Flag: true,
+            Code: true,
+            Symbol: true,
+          },
+        }).find((item) => item.value === 'GBP');
+
+        const eurozone = window.BsCountryData.currencies({
+          include: {
+            currencyGroups: ['Eurozone'],
+          },
+        });
+
+        document.getElementById('js-currency-results').innerHTML = [
+          `Symbol: ${symbol.label}`,
+          `Code + symbol: ${codeAndSymbol.label}`,
+          `Flag + code + symbol: ${flagCodeAndSymbol.label}`,
+          `Eurozone: ${eurozone.map((item) => item.value).join(', ')}`,
+        ].join('<br>');
+      });
+    </script>
   </body>
 </html>

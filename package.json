@@ -1,6 +1,6 @@
 {
   "name": "@trilbdev/bootstrap-select-country-data",
-  "version": "1.0.5",
+  "version": "1.1.0",
   "description": "Bootstrap Select data helpers for countries, languages, timezones, US states, and UK counties with optional grouping and flag icons.",
   "homepage": "https://github.com/TrilB-Dev/BS-Country-Data#readme",
   "bugs": {
@@ -19,6 +19,11 @@
     ".": {
       "require": "./index.js",
       "default": "./index.js"
+    },
+    "./display": {
+      "require": "./src/js/display.js",
+      "types": "./src/js/display.d.ts",
+      "default": "./src/js/display.js"
     }
   },
   "files": [

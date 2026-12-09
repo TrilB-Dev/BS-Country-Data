@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.1.0
+
+### Added
+- Added currency data to country and language option objects through `currency`, `currencyName`, `currencyCode`, and `currencySymbol` fields.
+- Added a new `currency` data type that provides one option for each unique ISO currency code.
+- Added currency display modes for symbols, ISO codes, names, representative flags, and combinations of those fields.
+- Added grouped-currency support for unions and ISO currency codes, including Eurozone, West African, Central African, and Eastern Caribbean currency groups.
+- Added nested `showCountry`, `showPhoneCode`, `showLanguage`, `showCurrency`, `showTimezone`, `showState`, and `showCounty` display configurations.
+- Added ordered nested field rendering so object or JSON key order determines the generated option label order.
+- Added `data-bscd-display-*` tags for rendering saved country, currency, language, timezone, state, county, and phone-code values inside text elements.
+- Added `displayElement()` and `displayElements()` browser APIs plus a dedicated `@trilbdev/boostrap-select-country-data/display` export.
+- Added browser-side include and exclude filtering through `data-bscd-include-*`, `data-bscd-exclude-*`, `data-bscd-include`, and `data-bscd-exclude` attributes.
+- Added browser filtering for currency unions and ISO currency codes.
+- Added `languages` as an intuitive alias for `countryLanguages()`.
+- Added country-name search tokens for phone-code options.
+- Added live JavaScript example cards for country, currency, language, phone-code, timezone, state, county, filtering, and display output in the demo.
+
+### Changed
+- Currency flag rendering now uses representative currency-level flags: EUR uses `eu`, USD uses `us`, and GBP uses `gb` with `uk` as an alias.
+- Currency and other nested display options preserve the requested field order rather than using a fixed field order.
+- README documentation now includes browser data-tag examples and JavaScript/CommonJS examples for every supported dataset and display mode.
+- Demo cards now include currency formats, currency groups, nested display configurations, and filtering examples.
+
+### Compatibility
+- Existing flat currency display options and `countryLanguages()` remain supported alongside the new nested display API.
+
+### Validation
+- Verified package tests with `npm test`.
+- Rebuilt browser JavaScript and CSS bundles with `npm run build`.
+- Verified nested display output and browser markup for countries, currencies, languages, phone codes, timezones, states, and counties.
+
 ## 1.0.5
 
 ### Added
